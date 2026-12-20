@@ -15,8 +15,8 @@ const mk = {
   "За секој повод": "За секој повод",
   "Нашата приказна": "Нашата приказна",
   "Да создадеме нешто слатко": "Да создадеме нешто слатко",
-  "Затвори ×": "Затвори ×",
-  "Мени ☰": "Мени ☰",
+  "Затвори": "Затвори",
+  "Мени": "Мени",
   "ДОБРЕДОЈДОВТЕ ВО ЧОКОЛЕНД": "ДОБРЕДОЈДОВТЕ ВО ЧОКОЛЕНД",
   "Животот е": "Животот е",
   "посладок": "посладок",
@@ -71,7 +71,7 @@ const mk = {
   "Да разговараме": "Да разговараме",
   "Наскоро ќе се поврземе.": "Наскоро ќе се поврземе.",
   "Контактите и можноста за нарачка ќе бидат достапни наскоро. Дотогаш, разгледајте ја нашата слатка инспирација.": "Контактите и можноста за нарачка ќе бидат достапни наскоро. Дотогаш, разгледајте ја нашата слатка инспирација.",
-  "Назад кон тортите ↗": "Назад кон тортите ↗",
+  "Назад кон тортите": "Назад кон тортите",
   "Малку љубов.": "Малку љубов.",
   "Многу чоколадо.": "Многу чоколадо.",
   "За големите денови и малите задоволства.": "За големите денови и малите задоволства.",
@@ -120,8 +120,8 @@ const en = {
   "За секој повод": "For every occasion",
   "Нашата приказна": "Our story",
   "Да создадеме нешто слатко": "Let’s create something sweet",
-  "Затвори ×": "Close ×",
-  "Мени ☰": "Menu ☰",
+  "Затвори": "Close",
+  "Мени": "Menu",
   "ДОБРЕДОЈДОВТЕ ВО ЧОКОЛЕНД": "WELCOME TO COKOLEND",
   "Животот е": "Life is",
   "посладок": "sweeter",
@@ -176,7 +176,7 @@ const en = {
   "Да разговараме": "Let’s talk",
   "Наскоро ќе се поврземе.": "Let’s connect soon.",
   "Контактите и можноста за нарачка ќе бидат достапни наскоро. Дотогаш, разгледајте ја нашата слатка инспирација.": "Contact details and ordering will be available soon. Until then, explore our sweet inspiration.",
-  "Назад кон тортите ↗": "Back to cakes ↗",
+  "Назад кон тортите": "Back to cakes",
   "Малку љубов.": "A little love.",
   "Многу чоколадо.": "Lots of chocolate.",
   "За големите денови и малите задоволства.": "For the big days and little pleasures.",
@@ -225,8 +225,8 @@ const sq = {
   "За секој повод": "Për çdo rast",
   "Нашата приказна": "Historia jonë",
   "Да создадеме нешто слатко": "Le të krijojmë diçka të ëmbël",
-  "Затвори ×": "Mbyll ×",
-  "Мени ☰": "Menyja ☰",
+  "Затвори": "Mbyll",
+  "Мени": "Menyja",
   "ДОБРЕДОЈДОВТЕ ВО ЧОКОЛЕНД": "MIRË SE VINI NË COKOLEND",
   "Животот е": "Jeta është",
   "посладок": "më e ëmbël",
@@ -281,7 +281,7 @@ const sq = {
   "Да разговараме": "Le të bisedojmë",
   "Наскоро ќе се поврземе.": "Së shpejti do të lidhemi.",
   "Контактите и можноста за нарачка ќе бидат достапни наскоро. Дотогаш, разгледајте ја нашата слатка инспирација.": "Të dhënat e kontaktit dhe mundësia për të porositur do të jenë në dispozicion së shpejti. Deri atëherë, zbuloni frymëzimin tonë të ëmbël.",
-  "Назад кон тортите ↗": "Kthehu te tortat ↗",
+  "Назад кон тортите": "Kthehu te tortat",
   "Малку љубов.": "Pak dashuri.",
   "Многу чоколадо.": "Shumë çokollatë.",
   "За големите денови и малите задоволства.": "Për ditët e mëdha dhe kënaqësitë e vogla.",
@@ -316,8 +316,8 @@ const sq = {
 } satisfies Record<keyof typeof mk, string>
 
 export const translations = { mk, en, sq }
-export const languages: { code: Language; label: string; flag: string }[] = [
- { code: 'mk', label: 'Македонски', flag: '🇲🇰' }, { code: 'en', label: 'English', flag: '🇬🇧' }, { code: 'sq', label: 'Shqip', flag: '🇦🇱' },
+export const languages: { code: Language; label: string }[] = [
+ { code: 'mk', label: 'Македонски' }, { code: 'en', label: 'English' }, { code: 'sq', label: 'Shqip' },
 ]
 export function isLanguage(value: string | null): value is Language { return value === 'mk' || value === 'en' || value === 'sq' }
 export function initialLanguage(): Language {

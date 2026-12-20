@@ -49,3 +49,5 @@ The navigation overlay language selector supports Macedonian (`mk`, default), En
 Run `npm test` for translation coverage, rendered pages in each language, and preference fallback checks. Native-language editorial review is recommended before publishing the translated marketing copy.
 
 On mobile/tablet (up to 960px), navigation opens as a full-viewport native modal with staggered link animations, a close button, Escape support, focus containment, background scroll locking, and flag language buttons. It closes on navigation. The hamburger button also opens the overlay on desktop, keeping language selection available at every screen size. Reduced-motion preferences disable its transitions.
+
+UI icons are inline SVG components in `src/Icons.tsx`; no decorative text glyphs or emoji flags are used. Flag SVGs are vendored from lipis/flag-icons under the MIT license (included in `public/flags/LICENSE.txt`). The phone layout uses fluid heading sizes, square catalog images, readable body text, and 44px minimum controls.

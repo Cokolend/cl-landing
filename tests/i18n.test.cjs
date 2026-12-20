@@ -30,6 +30,8 @@ for (const lang of ['mk', 'en', 'sq']) {
   const html = renderToStaticMarkup(React.createElement(App))
   assert.ok(html.includes(translate(lang, 'Подготвуваме нешто слатко за вас…')))
   assert.ok(html.includes(translate(lang, 'Нашите торти')))
+  assert.doesNotMatch(html, /[✳↗↑●☰\u{1F1E6}-\u{1F1FF}]/u, 'Icons must not depend on Unicode or emoji rendering')
+  for (const flag of ['mk', 'gb', 'al']) assert.ok(html.includes(`/flags/${flag}.svg`))
   assert.equal((html.match(/class="cake-card reveal"/g) || []).length, 3)
   assert.ok(html.includes('aria-controls="mobile-navigation" aria-haspopup="dialog"'))
   const menu = html.slice(html.indexOf('<dialog id="mobile-navigation"'))
