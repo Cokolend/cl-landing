@@ -21,8 +21,6 @@ function App() {
  const [category, setCategory] = useState('Сите')
  const [selected, setSelected] = useState<Cake | null>(null)
  const dialog = useRef<HTMLDialogElement>(null)
- const loaderVideo = useRef<HTMLVideoElement>(null)
- useEffect(() => { if (ready) loaderVideo.current?.pause() }, [ready])
  useEffect(() => {
   let cancelled = false
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -59,7 +57,7 @@ function App() {
   return () => { observer.disconnect(); elements.forEach(element => element.classList.remove('reveal-pending')) }
  }, [ready, category, language])
  return <>
- <div className={ready ? 'brand-loader is-ready' : 'brand-loader'} aria-hidden="true"><div className="loader-brand">{t('ЧОКОЛЕНД')}<span>{t('СО ЉУБОВ, СЛОЈ ПО СЛОЈ')}</span></div><video ref={loaderVideo} className="cake-film" autoPlay muted loop playsInline preload="auto" poster="/images/cake-making-poster.svg"><source src="/video/cake-making.webm" type="video/webm" /></video><p>{t('Подготвуваме нешто слатко за вас…')}</p><span className="loader-line" /></div>
+ <div className={ready ? 'brand-loader is-ready' : 'brand-loader'} aria-hidden="true"><div className="loader-brand">{t('ЧОКОЛЕНД')}<span>{t('СО ЉУБОВ, СЛОЈ ПО СЛОЈ')}</span></div><img className="cake-film" src={ready ? '/images/cake-making-poster.svg' : '/images/cake-making-animated.svg'} alt="" width="640" height="440" /><p>{t('Подготвуваме нешто слатко за вас…')}</p><span className="loader-line" /></div>
  <div className={ready ? 'site-shell is-ready' : 'site-shell'}>
  <a className="skip-link" href="#main">{t('Кон содржината')}</a>
  <div className="announcement">{t('Мали задоволства. Големи моменти.')}<Flower />{t('Направени со љубов.')}</div>

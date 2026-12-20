@@ -37,4 +37,9 @@ for(let n=0;n<fps*duration;n++) fs.writeFileSync(path.join(dir,`${String(n).padS
 const result=spawnSync(ffmpeg,['-y','-framerate',String(fps),'-i',path.join(dir,'%04d.png'),'-c:v','libvpx-vp9','-pix_fmt','yuva420p','-b:v','0','-crf','30','-auto-alt-ref','0','-an','public/video/cake-making.webm'],{encoding:'utf8'})
 if(result.status!==0) throw new Error(result.stderr)
 fs.writeFileSync('public/images/cake-making-poster.svg',frame(0))
-console.log('Rendered transparent four-second WebM cake-making video and SVG poster.')
+// Browser-native animation avoids video alpha-decoder differences on phones.
+const animated = frame(0)
+ .replace('<g transform="translate(0 0) rotate(0 363 169)">', '<g><animateTransform attributeName="transform" type="translate" values="0 0;24 0;0 0;-24 0;0 0" dur="4s" repeatCount="indefinite"/>')
+ .replace('<g transform="translate(0 0)">', '<g><animateTransform attributeName="transform" type="translate" values="0 0;7 0;0 0;-7 0;0 0" dur="4s" repeatCount="indefinite"/>')
+fs.writeFileSync('public/images/cake-making-animated.svg', animated)
+console.log('Rendered transparent video, animated SVG, and static poster.')

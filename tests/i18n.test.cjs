@@ -30,6 +30,8 @@ for (const lang of ['mk', 'en', 'sq']) {
   const html = renderToStaticMarkup(React.createElement(App))
   assert.ok(html.includes(translate(lang, 'Подготвуваме нешто слатко за вас…')))
   assert.ok(html.includes(translate(lang, 'Нашите торти')))
+  assert.ok(html.includes('src="/images/cake-making-animated.svg"'))
+  assert.ok(!html.includes('<video'), 'The loader must not depend on mobile video transparency')
   assert.doesNotMatch(html, /[✳↗↑●☰\u{1F1E6}-\u{1F1FF}]/u, 'Icons must not depend on Unicode or emoji rendering')
   for (const flag of ['mk', 'gb', 'al']) assert.ok(html.includes(`/flags/${flag}.svg`))
   assert.equal((html.match(/class="cake-card reveal"/g) || []).length, 3)
@@ -56,4 +58,11 @@ test('stored language is validated and unavailable storage falls back to Macedon
  global.localStorage = { getItem: () => { throw new Error('Storage denied') } }
  assert.equal(initialLanguage(), 'mk')
  delete global.localStorage
+})
+
+test('loading artwork animates both hands without a background layer', () => {
+ const svg = fs.readFileSync(require('node:path').join(__dirname, '../public/images/cake-making-animated.svg'), 'utf8')
+ assert.equal((svg.match(/<animateTransform/g) || []).length, 2)
+ assert.doesNotMatch(svg, /<rect\b/)
+ assert.ok(svg.includes('repeatCount="indefinite"'))
 })
